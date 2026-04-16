@@ -1,0 +1,297 @@
+{
+  "dataset_info": {
+    "name": "Credit Card Transactions Fraud Detection Dataset",
+    "dataset_name": "ccfd",
+    "description": "This is a simulated credit card transaction dataset containing legitimate and fraud transactions from the duration 1st Jan 2019 - 31st Dec 2020. It covers credit cards of 1000 customers doing transactions with a pool of 800 merchants.",
+    "table_name": "credit_card_transactions",
+    "sample_num": 652402
+  },
+  "field_info": [
+    {
+      "field_name": "trans_date_trans_time",
+      "description": "Transaction DateTime",
+      "data_type": "varchar",
+      "field_type": "others",
+      "format_examples": [
+        "2019-01-01 00:00:18",
+        "2019-01-01 00:00:44",
+        "2019-01-01 00:17:16"
+      ]
+    },
+    {
+      "field_name": "cc_num",
+      "description": "Credit Card Number of Customer",
+      "data_type": "varchar",
+      "field_type": "categorical",
+      "format_examples": [
+        "4383521454815",
+        "3590736522064280",
+        "4651007077623140"
+      ]
+    },
+    {
+      "field_name": "merchant",
+      "description": "Merchant Name",
+      "data_type": "varchar",
+      "field_type": "categorical",
+      "format_examples": [
+        "Starbucks Coffee",
+        "Schaefer Ltd",
+        "Walmart Supercenter"
+      ]
+    },
+    {
+      "field_name": "category",
+      "description": "Category of Merchant",
+      "data_type": "varchar",
+      "field_type": "categorical",
+      "format_examples": [
+        "food_dining",
+        "shopping_pos",
+        "travel"
+      ]
+    },
+    {
+      "field_name": "amt",
+      "description": "Amount of Transaction",
+      "data_type": "double",
+      "field_type": "numerical",
+      "format_examples": [
+        45.99,
+        120.5,
+        3.75
+      ],
+      "range": [
+        {
+          "min": "1.0"
+        },
+        {
+          "max": "28948.9"
+        }
+      ]
+    },
+    {
+      "field_name": "first",
+      "description": "First Name of Credit Card Holder",
+      "data_type": "varchar",
+      "field_type": "categorical",
+      "format_examples": [
+        "John",
+        "Emily",
+        "Michael"
+      ]
+    },
+    {
+      "field_name": "last",
+      "description": "Last Name of Credit Card Holder",
+      "data_type": "varchar",
+      "field_type": "categorical",
+      "format_examples": [
+        "Doe",
+        "Smith",
+        "Johnson"
+      ]
+    },
+    {
+      "field_name": "gender",
+      "description": "Gender of Credit Card Holder",
+      "data_type": "varchar",
+      "field_type": "categorical",
+      "format_examples": [
+        "M",
+        "F"
+      ]
+    },
+    {
+      "field_name": "street",
+      "description": "Street Address of Credit Card Holder",
+      "data_type": "varchar",
+      "field_type": "categorical",
+      "format_examples": [
+        "123 Main Street",
+        "456 Oak Avenue",
+        "789 Pine Road"
+      ]
+    },
+    {
+      "field_name": "city",
+      "description": "City of Credit Card Holder",
+      "data_type": "varchar",
+      "field_type": "categorical",
+      "format_examples": [
+        "New York",
+        "Los Angeles",
+        "Chicago"
+      ]
+    },
+    {
+      "field_name": "state",
+      "description": "State of Credit Card Holder",
+      "data_type": "varchar",
+      "field_type": "categorical",
+      "format_examples": [
+        "NY",
+        "CA",
+        "IL"
+      ]
+    },
+    {
+      "field_name": "zip",
+      "description": "Zip of Credit Card Holder",
+      "data_type": "varchar",
+      "field_type": "categorical",
+      "format_examples": [
+        "21658",
+        "92128",
+        "97034"
+      ]
+    },
+    {
+      "field_name": "lat",
+      "description": "Latitude Location of Credit Card Holder",
+      "data_type": "double",
+      "field_type": "numerical",
+      "format_examples": [
+        40.7128,
+        34.0522,
+        41.8781
+      ],
+      "range": [
+        {
+          "min": "20.0271"
+        },
+        {
+          "max": "66.6933"
+        }
+      ]
+    },
+    {
+      "field_name": "longitude",
+      "description": "Longitude Location of Credit Card Holder",
+      "data_type": "double",
+      "field_type": "numerical",
+      "format_examples": [
+        -74.006,
+        -118.2437,
+        -87.6298
+      ],
+      "range": [
+        {
+          "min": "-165.6723"
+        },
+        {
+          "max": "-67.9503"
+        }
+      ]
+    },
+    {
+      "field_name": "city_pop",
+      "description": "Credit Card Holder's City Population",
+      "data_type": "int",
+      "field_type": "numerical",
+      "format_examples": [
+        2607,
+        31970,
+        238602
+      ],
+      "range": [
+        {
+          "min": "23"
+        },
+        {
+          "max": "2906700"
+        }
+      ]
+    },
+    {
+      "field_name": "job",
+      "description": "Job of Credit Card Holder",
+      "data_type": "varchar",
+      "field_type": "categorical",
+      "format_examples": [
+        "Clinical biochemist",
+        "Radiographer, therapeutic",
+        "Sub"
+      ]
+    },
+    {
+      "field_name": "dob",
+      "description": "Date of Birth of Credit Card Holder",
+      "data_type": "varchar",
+      "field_type": "others",
+      "format_examples": [
+        "1938-03-15",
+        "1961-02-14",
+        "1974-07-19"
+      ]
+    },
+    {
+      "field_name": "trans_num",
+      "description": "Transaction Number",
+      "data_type": "varchar",
+      "field_type": "others",
+      "format_examples": [
+        "6a10cbeefaaf7e089a7dad8ea8575276",
+        "a1736841e877bb846764e19036504459",
+        "323a30c15cf2ec3e0164ed8473473c87"
+      ]
+    },
+    {
+      "field_name": "unix_time",
+      "description": "UNIX Time of transaction",
+      "data_type": "int",
+      "field_type": "numerical",
+      "format_examples": [
+        1325376018,
+        1325388064,
+        1371816817
+      ],
+      "range": [
+        {
+          "min": "1325376018"
+        },
+        {
+          "max": "1371816817"
+        }
+      ]
+    },
+    {
+      "field_name": "merch_lat",
+      "description": "Latitude Location of Merchant",
+      "data_type": "double",
+      "field_type": "numerical",
+      "format_examples": [
+        40.7234,
+        34.0612,
+        41.8819
+      ],
+      "range": [
+        {
+          "min": "19.027785"
+        },
+        {
+          "max": "67.510267"
+        }
+      ]
+    },
+    {
+      "field_name": "merch_long",
+      "description": "Longitude Location of Merchant",
+      "data_type": "double",
+      "field_type": "numerical",
+      "format_examples": [
+        -73.9891,
+        -118.301,
+        -87.6278
+      ],
+      "range": [
+        {
+          "min": "-166.671242"
+        },
+        {
+          "max": "-66.950902"
+        }
+      ]
+    }
+  ]
+}

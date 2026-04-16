@@ -1,0 +1,316 @@
+{
+  "dataset_info": {
+    "name": "Fraud Detection Transactions Dataset",
+    "dataset_name": "fdtd",
+    "description": "Fraud Detection Transactions Dataset (table: transactions) - A synthetic financial transaction dataset designed for fraud detection and anomaly identification. Contains 21 features including Transaction_ID, Transaction_Amount, Failed_Transaction_Count_7d, Risk_Score, and other fields. Suitable for fraud detection model training, anomaly identification, and risk analysis with numerical, categorical, and temporal data types.",
+    "table_name": "transactions",
+    "sample_num": 33035
+  },
+  "field_info": [
+    {
+      "field_name": "Transaction_ID",
+      "description": "Unique identifier for each transaction",
+      "data_type": "varchar",
+      "field_type": "others",
+      "format_examples": [
+        "TXN_33553",
+        "TXN_9427",
+        "TXN_199"
+      ]
+    },
+    {
+      "field_name": "User_ID",
+      "description": "Unique identifier for the user",
+      "data_type": "varchar",
+      "field_type": "others",
+      "format_examples": [
+        "USER_1834",
+        "USER_7875",
+        "USER_2734"
+      ]
+    },
+    {
+      "field_name": "Transaction_Amount",
+      "description": "Amount of money involved in the transaction",
+      "data_type": "double",
+      "field_type": "numerical",
+      "format_examples": [
+        "39.79",
+        "1.19",
+        "28.96"
+      ],
+      "range": [
+        {
+          "min": "0.0"
+        },
+        {
+          "max": "1174.14"
+        }
+      ]
+    },
+    {
+      "field_name": "Transaction_Type",
+      "description": "Type of transaction (Online, In-Store, ATM, etc.)",
+      "data_type": "varchar",
+      "field_type": "categorical",
+      "format_examples": [
+        "POS",
+        "Bank Transfer",
+        "Online"
+      ]
+    },
+    {
+      "field_name": "Timestamp",
+      "description": "Date and time of the transaction",
+      "data_type": "datetime",
+      "field_type": "others",
+      "format_examples": [
+        "2023-08-14 19:30:00",
+        "2023-06-07 04:01:00",
+        "2023-06-20 15:25:00"
+      ]
+    },
+    {
+      "field_name": "Account_Balance",
+      "description": "User's current account balance before the transaction",
+      "data_type": "double",
+      "field_type": "numerical",
+      "format_examples": [
+        "93213.17",
+        "75725.25",
+        "1588.96"
+      ],
+      "range": [
+        {
+          "min": "500.48"
+        },
+        {
+          "max": "99998.31"
+        }
+      ]
+    },
+    {
+      "field_name": "Device_Type",
+      "description": "Type of device used (Mobile, Desktop, etc.)",
+      "data_type": "varchar",
+      "field_type": "categorical",
+      "format_examples": [
+        "Laptop",
+        "Mobile",
+        "Tablet"
+      ]
+    },
+    {
+      "field_name": "Location",
+      "description": "Geographical location of the transaction",
+      "data_type": "varchar",
+      "field_type": "categorical",
+      "format_examples": [
+        "Sydney",
+        "New York",
+        "Mumbai"
+      ]
+    },
+    {
+      "field_name": "Merchant_Category",
+      "description": "Type of merchant (Retail, Food, Travel, etc.)",
+      "data_type": "varchar",
+      "field_type": "categorical",
+      "format_examples": [
+        "Travel",
+        "Clothing",
+        "Restaurants"
+      ]
+    },
+    {
+      "field_name": "IP_Address_Flag",
+      "description": "Whether the IP address was flagged as suspicious (0 or 1)",
+      "data_type": "int",
+      "field_type": "categorical",
+      "format_examples": [
+        "0",
+        "1"
+      ],
+      "range": [
+        {
+          "min": "0"
+        },
+        {
+          "max": "1"
+        }
+      ]
+    },
+    {
+      "field_name": "Previous_Fraudulent_Activity",
+      "description": "Number of past fraudulent activities by the user",
+      "data_type": "int",
+      "field_type": "categorical",
+      "format_examples": [
+        "0",
+        "1"
+      ],
+      "range": [
+        {
+          "min": "0"
+        },
+        {
+          "max": "1"
+        }
+      ]
+    },
+    {
+      "field_name": "Daily_Transaction_Count",
+      "description": "Number of transactions made by the user that day",
+      "data_type": "int",
+      "field_type": "numerical",
+      "format_examples": [
+        "7",
+        "13",
+        "14"
+      ],
+      "range": [
+        {
+          "min": "1"
+        },
+        {
+          "max": "14"
+        }
+      ]
+    },
+    {
+      "field_name": "Avg_Transaction_Amount_7d",
+      "description": "User's average transaction amount in the past 7 days",
+      "data_type": "double",
+      "field_type": "numerical",
+      "format_examples": [
+        "437.63",
+        "478.76",
+        "50.01"
+      ],
+      "range": [
+        {
+          "min": "10.0"
+        },
+        {
+          "max": "500.0"
+        }
+      ]
+    },
+    {
+      "field_name": "Failed_Transaction_Count_7d",
+      "description": "Count of failed transactions in the past 7 days.",
+      "data_type": "int",
+      "field_type": "categorical",
+      "format_examples": [
+        "2",
+        "3",
+        "4"
+      ],
+      "range": [
+        {
+          "min": "0"
+        },
+        {
+          "max": "4"
+        }
+      ]
+    },
+    {
+      "field_name": "Card_Type",
+      "description": "Type of payment card used (Credit, Debit, Prepaid, etc.)",
+      "data_type": "varchar",
+      "field_type": "categorical",
+      "format_examples": [
+        "Amex",
+        "Mastercard",
+        "Visa"
+      ]
+    },
+    {
+      "field_name": "Card_Age",
+      "description": "Age of the card in months",
+      "data_type": "int",
+      "field_type": "numerical",
+      "format_examples": [
+        "65",
+        "186",
+        "226"
+      ],
+      "range": [
+        {
+          "min": "1"
+        },
+        {
+          "max": "239"
+        }
+      ]
+    },
+    {
+      "field_name": "Transaction_Distance",
+      "description": "Distance between the user's usual location and transaction location",
+      "data_type": "double",
+      "field_type": "numerical",
+      "format_examples": [
+        "883.17",
+        "2203.36",
+        "1909.29"
+      ],
+      "range": [
+        {
+          "min": "0.25"
+        },
+        {
+          "max": "4999.93"
+        }
+      ]
+    },
+    {
+      "field_name": "Authentication_Method",
+      "description": "How the user authenticated (PIN, Biometric, etc.)",
+      "data_type": "varchar",
+      "field_type": "categorical",
+      "format_examples": [
+        "Biometric",
+        "Password",
+        "OTP"
+      ]
+    },
+    {
+      "field_name": "Risk_Score",
+      "description": "Fraud risk score computed for the transaction",
+      "data_type": "double",
+      "field_type": "numerical",
+      "format_examples": [
+        "0.8494",
+        "0.0959",
+        "0.84"
+      ],
+      "range": [
+        {
+          "min": "0.0001"
+        },
+        {
+          "max": "1.0"
+        }
+      ]
+    },
+    {
+      "field_name": "Is_Weekend",
+      "description": "Whether the transaction occurred on a weekend (0 or 1)",
+      "data_type": "int",
+      "field_type": "categorical",
+      "format_examples": [
+        "0",
+        "1"
+      ],
+      "range": [
+        {
+          "min": "0"
+        },
+        {
+          "max": "1"
+        }
+      ]
+    }
+  ]
+}

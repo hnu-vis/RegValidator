@@ -1,0 +1,656 @@
+{
+  "dataset_info": {
+    "name": "HEALTHCARE PROVIDER FRAUD DETECTION ANALYSIS",
+    "dataset_name": "healthcare",
+    "description": "The Healthcare dataset contains structured information about inpatient claims, outpatient claims, beneficiary demographics, clinical conditions, insurance coverage, and provider-level labels.",
+    "table_name": "healthcare_data",
+    "sample_num": 385687
+  },
+  "field_info": [
+    {
+      "field_name": "BeneID",
+      "field_type": "String",
+      "data_type": "categorical",
+      "description": "Unique patient identifier",
+      "format_examples": [
+        "BENE40755",
+        "BENE12282",
+        "BENE120702"
+      ]
+    },
+    {
+      "field_name": "ClaimID",
+      "field_type": "String",
+      "data_type": "categorical",
+      "description": "Unique claim identifier.",
+      "format_examples": [
+        "CLM45686",
+        "CLM54148",
+        "CLM66382"
+      ]
+    },
+    {
+      "field_name": "ClaimStartDt",
+      "field_type": "Date",
+      "data_type": "others",
+      "description": "Start date of the claim (yyyy/mm/dd).",
+      "format_examples": [
+        "2009-10-13",
+        "2009-10-11",
+        "2009-04-28"
+      ]
+    },
+    {
+      "field_name": "ClaimEndDt",
+      "field_type": "Date",
+      "data_type": "others",
+      "description": "End date of the claim (yyyy/mm/dd).",
+      "format_examples": [
+        "2009-08-18",
+        "2009-11-19",
+        "2009-07-27"
+      ]
+    },
+    {
+      "field_name": "Provider",
+      "field_type": "String",
+      "data_type": "categorical",
+      "description": "Unique provider identifier, links to fraud labels.",
+      "format_examples": [
+        "PRV56576",
+        "PRV57113",
+        "PRV56909"
+      ]
+    },
+    {
+      "field_name": "InscClaimAmtReimbursed",
+      "field_type": "Float",
+      "data_type": "numerical",
+      "description": "Amount reimbursed by insurance",
+      "format_examples": [
+        "4000",
+        "21000",
+        "84000"
+      ],
+      "range": [
+        {
+          "min": "0"
+        },
+        {
+          "max": "125000"
+        }
+      ]
+    },
+    {
+      "field_name": "AttendingPhysician",
+      "field_type": "String",
+      "data_type": "categorical",
+      "description": "ID of the primary physician",
+      "format_examples": [
+        "PHY329192",
+        "PHY355875",
+        "PHY409715"
+      ]
+    },
+    {
+      "field_name": "OperatingPhysician",
+      "field_type": "String",
+      "data_type": "categorical",
+      "description": "ID of the surgeon or operating physician.",
+      "format_examples": [
+        "PHY405194",
+        "PHY340723",
+        "PHY383760"
+      ]
+    },
+    {
+      "field_name": "OtherPhysician",
+      "field_type": "String",
+      "data_type": "categorical",
+      "description": "ID of additional physicians involved.",
+      "format_examples": [
+        "PHY410035",
+        "PHY397742",
+        "PHY376740"
+      ]
+    },
+    {
+      "field_name": "AdmissionDt",
+      "field_type": "Date",
+      "data_type": "others",
+      "description": "Hospital admission date.",
+      "format_examples": [
+        "2009-11-07",
+        "2009-11-25",
+        "2009-11-06"
+      ]
+    },
+    {
+      "field_name": "ClmAdmitDiagnosisCode",
+      "field_type": "String",
+      "data_type": "categorical",
+      "description": "ICD code for admission diagnosis.",
+      "format_examples": [
+        "V579",
+        "72939",
+        "55321"
+      ]
+    },
+    {
+      "field_name": "DeductibleAmtPaid",
+      "field_type": "Float",
+      "data_type": "numerical",
+      "description": "Amount paid by patient as deductible",
+      "format_examples": [
+        "1068.0",
+        "2068.0",
+        "35.0"
+      ],
+      "range": [
+        {
+          "min": "0"
+        },
+        {
+          "max": "1068"
+        }
+      ]
+    },
+    {
+      "field_name": "DischargeDt",
+      "field_type": "Date",
+      "data_type": "others",
+      "description": "Hospital discharge date.",
+      "format_examples": [
+        "2009-08-03",
+        "2009-10-06",
+        "2009-04-04"
+      ]
+    },
+    {
+      "field_name": "DiagnosisGroupCode",
+      "field_type": "String",
+      "data_type": "categorical",
+      "description": "Grouped diagnosis code for categorization.",
+      "format_examples": [
+        "458",
+        "072",
+        "623"
+      ]
+    },
+    {
+      "field_name": "ClmDiagnosisCode_1",
+      "field_type": "String",
+      "data_type": "categorical",
+      "description": "Primary diagnosis code (ICD).",
+      "format_examples": [
+        "5798",
+        "64801",
+        "6185"
+      ]
+    },
+    {
+      "field_name": "ClmDiagnosisCode_2",
+      "field_type": "String",
+      "data_type": "categorical",
+      "description": "Secondary diagnosis code.",
+      "format_examples": [
+        "04103",
+        "42769",
+        "3181"
+      ]
+    },
+    {
+      "field_name": "ClmDiagnosisCode_3",
+      "field_type": "String",
+      "data_type": "categorical",
+      "description": "Additional diagnosis code.",
+      "format_examples": [
+        "3599",
+        "E9550",
+        "4264"
+      ]
+    },
+    {
+      "field_name": "ClmDiagnosisCode_4",
+      "field_type": "String",
+      "data_type": "categorical",
+      "description": "Additional diagnosis code.",
+      "format_examples": [
+        "59970",
+        "V1259",
+        "5771"
+      ]
+    },
+    {
+      "field_name": "ClmDiagnosisCode_5",
+      "field_type": "String",
+      "data_type": "categorical",
+      "description": "Additional diagnosis code.",
+      "format_examples": [
+        "4262",
+        "81103",
+        "42820"
+      ]
+    },
+    {
+      "field_name": "ClmDiagnosisCode_6",
+      "field_type": "String",
+      "data_type": "categorical",
+      "description": "Additional diagnosis code.",
+      "format_examples": [
+        "1727",
+        "E9394",
+        "2462"
+      ]
+    },
+    {
+      "field_name": "ClmDiagnosisCode_7",
+      "field_type": "String",
+      "data_type": "categorical",
+      "description": "Additional diagnosis code.",
+      "format_examples": [
+        "27650",
+        "61889",
+        "E8580"
+      ]
+    },
+    {
+      "field_name": "ClmDiagnosisCode_8",
+      "field_type": "String",
+      "data_type": "categorical",
+      "description": "Additional diagnosis code.",
+      "format_examples": [
+        "30924",
+        "44102",
+        "920"
+      ]
+    },
+    {
+      "field_name": "ClmDiagnosisCode_9",
+      "field_type": "String",
+      "data_type": "categorical",
+      "description": "Additional diagnosis code.",
+      "format_examples": [
+        "2692",
+        "27802",
+        "7246"
+      ]
+    },
+    {
+      "field_name": "ClmDiagnosisCode_10",
+      "field_type": "String",
+      "data_type": "categorical",
+      "description": "Final diagnosis code",
+      "format_examples": [
+        "514",
+        "42832",
+        "5379"
+      ]
+    },
+    {
+      "field_name": "ClmProcedureCode_1",
+      "field_type": "String",
+      "data_type": "categorical",
+      "description": "Primary procedure code (CPT/HCPCS).",
+      "format_examples": [
+        "4131.0",
+        "8670.0",
+        "407.0"
+      ]
+    },
+    {
+      "field_name": "ClmProcedureCode_2",
+      "field_type": "String",
+      "data_type": "categorical",
+      "description": "Secondary procedure code.",
+      "format_examples": [
+        "8605.0",
+        "8052.0",
+        "7071.0"
+      ]
+    },
+    {
+      "field_name": "ClmProcedureCode_3",
+      "field_type": "String",
+      "data_type": "categorical",
+      "description": "Additional procedure code.",
+      "format_examples": [
+        "7824.0",
+        "5679.0",
+        "4241.0"
+      ]
+    },
+    {
+      "field_name": "ClmProcedureCode_4",
+      "field_type": "String",
+      "data_type": "categorical",
+      "description": "Additional procedure code.",
+      "format_examples": [
+        "1122.0",
+        "1511.0",
+        "185.0"
+      ]
+    },
+    {
+      "field_name": "ClmProcedureCode_5",
+      "field_type": "String",
+      "data_type": "categorical",
+      "description": "Additional procedure code",
+      "format_examples": [
+        "5185.0",
+        "9971.0",
+        "4422.0"
+      ]
+    },
+    {
+      "field_name": "ClmProcedureCode_6",
+      "field_type": "String",
+      "data_type": "categorical",
+      "description": "Final procedure code",
+      "format_examples": [
+        "5185.0",
+        "9971.0",
+        "4422.0"
+      ]
+    },
+    {
+      "field_name": "DOB",
+      "field_type": "Date (yyyy/mm/dd)",
+      "data_type": "others",
+      "description": "Date of birth.",
+      "format_examples": [
+        "1949-11-01",
+        "1957-08-01",
+        "1939-01-01"
+      ]
+    },
+    {
+      "field_name": "DOD",
+      "field_type": "Date (yyyy/mm/dd)",
+      "data_type": "others",
+      "description": "Date of death (null if alive).",
+      "format_examples": [
+        "2009-09-01",
+        "2009-03-01",
+        "2009-05-01"
+      ]
+    },
+    {
+      "field_name": "Gender",
+      "field_type": "Integer (1=male, 2=female)",
+      "data_type": "categorical",
+      "description": "Beneficiary gender for demographic analysis.",
+      "format_examples": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "field_name": "Race",
+      "field_type": "Integer",
+      "data_type": "categorical",
+      "description": "Beneficiary race code for population studies.",
+      "format_examples": [
+        "1",
+        "3",
+        "5"
+      ]
+    },
+    {
+      "field_name": "RenalDiseaseIndicator",
+      "field_type": "String (Y/0)",
+      "data_type": "categorical",
+      "description": "Indicates renal disease (Y=yes)",
+      "format_examples": [
+        "0",
+        "Y"
+      ]
+    },
+    {
+      "field_name": "State",
+      "field_type": "Integer",
+      "data_type": "categorical",
+      "description": "State code",
+      "format_examples": [
+        "36",
+        "32",
+        "9"
+      ]
+    },
+    {
+      "field_name": "County",
+      "field_type": "Integer",
+      "data_type": "categorical",
+      "description": "County code for geographic fraud patterns.",
+      "format_examples": [
+        "754",
+        "971",
+        "541"
+      ]
+    },
+    {
+      "field_name": "NoOfMonths_PartACov",
+      "field_type": "Integer",
+      "data_type": "numerical",
+      "description": "Months of Part A (inpatient) coverage",
+      "format_examples": [
+        "1",
+        "3",
+        "6"
+      ],
+      "range": [
+        {
+          "min": "0"
+        },
+        {
+          "max": "12"
+        }
+      ]
+    },
+    {
+      "field_name": "NoOfMonths_PartBCov",
+      "field_type": "Integer",
+      "data_type": "numerical",
+      "description": "Months of Part B (outpatient) coverage.",
+      "format_examples": [
+        "11",
+        "7",
+        "9"
+      ],
+      "range": [
+        {
+          "min": "0"
+        },
+        {
+          "max": "12"
+        }
+      ]
+    },
+    {
+      "field_name": "ChronicCond_Alzheimer",
+      "field_type": "Integer (1/2)",
+      "data_type": "categorical",
+      "description": "Indicates Alzheimer's (1=yes)",
+      "format_examples": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "field_name": "ChronicCond_Heartfailure",
+      "field_type": "Integer (1/2)",
+      "data_type": "categorical",
+      "description": "Heart failure indicator.",
+      "format_examples": [
+        "2",
+        "1"
+      ]
+    },
+    {
+      "field_name": "ChronicCond_KidneyDisease",
+      "field_type": "Integer (1/2)",
+      "data_type": "categorical",
+      "description": "Kidney disease indicator.",
+      "format_examples": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "field_name": "ChronicCond_Cancer",
+      "field_type": "Integer (1/2)",
+      "data_type": "categorical",
+      "description": "Cancer indicator.",
+      "format_examples": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "field_name": "ChronicCond_ObstrPulmonary",
+      "field_type": "Integer (1/2)",
+      "data_type": "categorical",
+      "description": "Obstructive pulmonary disease indicator.",
+      "format_examples": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "field_name": "ChronicCond_Depression",
+      "field_type": "Integer (1/2)",
+      "data_type": "categorical",
+      "description": "Depression indicator.",
+      "format_examples": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "field_name": "ChronicCond_Diabetes",
+      "field_type": "Integer (1/2)",
+      "data_type": "categorical",
+      "description": "Diabetes indicator.",
+      "format_examples": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "field_name": "ChronicCond_IschemicHeart",
+      "field_type": "Integer (1/2)",
+      "data_type": "categorical",
+      "description": "Ischemic heart disease indicator.",
+      "format_examples": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "field_name": "ChronicCond_Osteoporasis",
+      "field_type": "Integer (1/2)",
+      "data_type": "categorical",
+      "description": "Osteoporosis indicator.",
+      "format_examples": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "field_name": "ChronicCond_rheumatoidarthritis",
+      "field_type": "Integer (1/2)",
+      "data_type": "categorical",
+      "description": "Rheumatoid arthritis indicator.",
+      "format_examples": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "field_name": "ChronicCond_stroke",
+      "field_type": "Integer (1/2)",
+      "data_type": "categorical",
+      "description": "Stroke indicator.",
+      "format_examples": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "field_name": "IPAnnualReimbursementAmt",
+      "field_type": "Float",
+      "data_type": "numerical",
+      "description": "Annual inpatient reimbursement cap",
+      "format_examples": [
+        "10700",
+        "600",
+        "63300"
+      ],
+      "range": [
+        {
+          "min": "-8000"
+        },
+        {
+          "max": "161470"
+        }
+      ]
+    },
+    {
+      "field_name": "IPAnnualDeductibleAmt",
+      "field_type": "Float",
+      "data_type": "numerical",
+      "description": "Annual inpatient deductible.",
+      "format_examples": [
+        "3604",
+        "35204",
+        "12458"
+      ],
+      "range": [
+        {
+          "min": "0"
+        },
+        {
+          "max": "38272"
+        }
+      ]
+    },
+    {
+      "field_name": "OPAnnualReimbursementAmt",
+      "field_type": "Float",
+      "data_type": "numerical",
+      "description": "Annual outpatient reimbursement cap.",
+      "format_examples": [
+        "-50",
+        "27700",
+        "2760"
+      ],
+      "range": [
+        {
+          "min": "-70"
+        },
+        {
+          "max": "102960"
+        }
+      ]
+    },
+    {
+      "field_name": "OPAnnualDeductibleAmt",
+      "field_type": "Float",
+      "data_type": "numerical",
+      "description": "Annual outpatient deductible",
+      "format_examples": [
+        "750",
+        "3540",
+        "3720"
+      ],
+      "range": [
+        {
+          "min": "0"
+        },
+        {
+          "max": "13840"
+        }
+      ]
+    }
+  ]
+}
